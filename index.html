@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Sithara — Happy Birthday Suduu ♥</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="For Sithara ♥" />
+  <meta property="og:description" content="A little birthday surprise made just for you. Unlock with the day we became ours ✨" />
+  <meta property="og:image" content="media/d947a76d-8616-4a37-bbe2-2ccaf38b600c.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Floating Petals & Confetti Canvas -->
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+  <!-- Music Toggle Floating Button -->
+  <button id="music-toggle" class="music-btn hidden" aria-label="Toggle birthday music" title="Play / Pause Music">
+    <span class="music-icon">♪</span>
+    <span class="music-label">Play Music</span>
+  </button>
+  <audio id="bg-audio" loop></audio>
+
+  <!-- ========================================================
+       OPENING FLOWER KEYPAD GATE
+       ======================================================== -->
+  <section id="envelope-gate" class="envelope-gate" aria-label="Birthday passcode lock">
+    <div class="envelope-backdrop-glow"></div>
+    <div class="keypad-gate-card" id="envelope-wrapper">
+      <!-- Delicate Pink Blossom SVG -->
+      <div class="gate-flower" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="56" height="56">
+          <g transform="translate(32,32)">
+            <ellipse rx="8" ry="18" fill="#f78fb3" opacity="0.9" transform="rotate(0) translate(0,-10)" />
+            <ellipse rx="8" ry="18" fill="#f47296" opacity="0.85" transform="rotate(60) translate(0,-10)" />
+            <ellipse rx="8" ry="18" fill="#f78fb3" opacity="0.9" transform="rotate(120) translate(0,-10)" />
+            <ellipse rx="8" ry="18" fill="#f47296" opacity="0.85" transform="rotate(180) translate(0,-10)" />
+            <ellipse rx="8" ry="18" fill="#f78fb3" opacity="0.9" transform="rotate(240) translate(0,-10)" />
+            <ellipse rx="8" ry="18" fill="#f47296" opacity="0.85" transform="rotate(300) translate(0,-10)" />
+            <circle r="6" fill="#f5c97b" />
+          </g>
+        </svg>
+      </div>
+
+      <p class="gate-eyebrow">For</p>
+      <h1 class="gate-name" id="gate-name">Sithara</h1>
+      <p class="passcode-hint" id="passcode-hint">Hint: The day we became ours</p>
+
+      <!-- 8 Passcode Dots -->
+      <div class="pin-dots" id="pin-dots" aria-label="Passcode progress"></div>
+      <p id="passcode-error" class="passcode-error hidden">Not quite, Suduu — try again ♥</p>
+
+      <!-- Circular Numeric Keypad -->
+      <div class="keypad-grid" id="keypad-grid" role="group" aria-label="Passcode keypad">
+        <button type="button" class="key-btn" data-key="1">1</button>
+        <button type="button" class="key-btn" data-key="2">2</button>
+        <button type="button" class="key-btn" data-key="3">3</button>
+        <button type="button" class="key-btn" data-key="4">4</button>
+        <button type="button" class="key-btn" data-key="5">5</button>
+        <button type="button" class="key-btn" data-key="6">6</button>
+        <button type="button" class="key-btn" data-key="7">7</button>
+        <button type="button" class="key-btn" data-key="8">8</button>
+        <button type="button" class="key-btn" data-key="9">9</button>
+        <span class="key-spacer" aria-hidden="true"></span>
+        <button type="button" class="key-btn" data-key="0">0</button>
+        <button type="button" class="key-btn key-back" data-key="back" aria-label="Backspace">←</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       MAIN BIRTHDAY EXPERIENCE
+       ======================================================== -->
+  <main id="main-content" class="main-content hidden">
+    <!-- Hero Section (Full-Screen Cinematic Reel) -->
+    <header class="hero">
+      <div class="hero-fullscreen-reel" aria-label="Featured memories">
+        <!-- Ambient blurred backdrop so portrait media never stretches -->
+        <div id="reel-ambient-bg" class="reel-ambient-bg" aria-hidden="true"></div>
+
+        <!-- Phase 1: Full-Screen Animated Scrapbook Collage Wall -->
+        <div id="collage-stage" class="collage-stage">
+          <div id="collage-grid" class="collage-grid"></div>
+          <div id="collage-polaroids" class="collage-polaroids"></div>
+        </div>
+
+        <!-- Phase 2: Crisp Uncropped Portrait Montage -->
+        <div id="showcase-media" class="showcase-media hidden"></div>
+        <div id="montage-heart" class="montage-heart hidden" aria-hidden="true">&lt;3 ♥</div>
+        <div class="hero-vignette" aria-hidden="true"></div>
+      </div>
+
+      <!-- Minimal Top Header (Never blocks faces) -->
+      <div class="hero-top-header">
+        <span class="hero-badge" id="occasion-badge">For Sithara</span>
+        <h1 class="hero-title">
+          Happy Birthday <span class="accent-script" id="hero-name">Suduu</span>
+        </h1>
+      </div>
+
+      <button class="showcase-nav showcase-prev" id="showcase-prev" aria-label="Previous featured memory">&#10094;</button>
+      <button class="showcase-nav showcase-next" id="showcase-next" aria-label="Next featured memory">&#10095;</button>
+
+      <!-- Minimal Bottom Controls -->
+      <div class="hero-bottom-bar">
+        <p class="showcase-caption" id="showcase-caption">Happy Birthday Suduu</p>
+        <div class="showcase-footer-bar">
+          <div class="showcase-dots" id="showcase-dots"></div>
+          <button id="replay-reel-btn" class="replay-btn" title="Replay intro collage">↻ Replay Reel</button>
+          <a href="#birthday-card-section" class="replay-btn hero-scroll-pill">Scroll Down ↓</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Curated Photo Combination Section -->
+    <section id="birthday-card-section" class="section birthday-card-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Specially For You</span>
+          <h2 class="section-title">For My Girl</h2>
+        </div>
+
+        <div class="luxury-bcard reveal">
+          <div class="luxury-bcard-mosaic">
+            <div class="mosaic-item mosaic-tall">
+              <img src="media/WhatsApp Image 2026-12-02 at 9.09.17 AM (1).jpeg" alt="Sithara with Santa" />
+            </div>
+            <div class="mosaic-item">
+              <img src="media/WhatsApp Image 2026-12-02 at 9.09.12 AM (1).jpeg" alt="Sithara" />
+            </div>
+            <div class="mosaic-item">
+              <img src="media/d947a76d-8616-4a37-bbe2-2ccaf38b600c.jpg" alt="Heads together" />
+            </div>
+            <div class="mosaic-item">
+              <img src="media/WhatsApp Image 2026-12-02 at 9.09.16 AM.jpeg" alt="Sithara by the window" />
+            </div>
+            <div class="mosaic-item">
+              <img src="media/WhatsApp Image 2026-12-02 at 9.09.10 AM (1).jpeg" alt="Sithara smiling" />
+            </div>
+          </div>
+
+          <div class="luxury-bcard-body">
+            <span class="bcard-tag">For Sithara</span>
+            <h3 class="luxury-bcard-title">Happy Birthday Suduu ♥</h3>
+            <p class="luxury-bcard-message">
+              Meeting you one year ago was the best thing that ever happened to me. Thank you for every smile, every laugh, and every quiet moment we spent together, I love you so much.
+            </p>
+            <div class="luxury-bcard-footer">
+              <span class="bcard-from">Forever yours, Udara</span>
+              <span class="bcard-seal" aria-hidden="true">♥</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Time Together Counter -->
+    <section id="love-counter-section" class="section counter-section">
+      <div class="container">
+        <div class="counter-card reveal">
+          <span class="section-tag">Since February 4, 2026</span>
+          <h2 class="section-title">Every Second With You</h2>
+          <p class="section-subtitle">Time ticking since the day we became ours</p>
+
+          <div class="counter-grid" aria-live="polite">
+            <div class="counter-box">
+              <span class="counter-num" id="cnt-days">0</span>
+              <span class="counter-label">Days</span>
+            </div>
+            <div class="counter-box">
+              <span class="counter-num" id="cnt-hours">00</span>
+              <span class="counter-label">Hours</span>
+            </div>
+            <div class="counter-box">
+              <span class="counter-num" id="cnt-mins">00</span>
+              <span class="counter-label">Minutes</span>
+            </div>
+            <div class="counter-box">
+              <span class="counter-num" id="cnt-secs">00</span>
+              <span class="counter-label">Seconds</span>
+            </div>
+          </div>
+
+          <p class="counter-footnote">…and I want a lifetime more with you ♥</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reasons I Love You (Flip Cards) -->
+    <section id="reasons-section" class="section reasons-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Just A Few</span>
+          <h2 class="section-title">Reasons I Adore You</h2>
+          <p class="section-subtitle">Tap or hover over each card to reveal</p>
+        </div>
+        <div class="reasons-grid" id="reasons-grid"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Flower Bouquet Section -->
+    <section id="bouquet-section" class="section bouquet-section">
+      <div class="container">
+        <div class="bouquet-card reveal">
+          <div class="bouquet-stage" id="bouquet-stage" role="button" tabindex="0" aria-label="Interactive flower bouquet">
+            <svg class="bouquet-svg" viewBox="0 0 320 340" width="290" height="310">
+              <defs>
+                <linearGradient id="wrapBack" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f2dfd3" />
+                  <stop offset="100%" stop-color="#d4b5a3" />
+                </linearGradient>
+                <linearGradient id="wrapFront" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f7ebe3" />
+                  <stop offset="100%" stop-color="#dfc3b2" />
+                </linearGradient>
+                <radialGradient id="roseGrad1" cx="35%" cy="35%" r="70%">
+                  <stop offset="0%" stop-color="#ffb3c6" />
+                  <stop offset="55%" stop-color="#f47296" />
+                  <stop offset="100%" stop-color="#b52b58" />
+                </radialGradient>
+                <radialGradient id="roseGrad2" cx="40%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#ffd6e0" />
+                  <stop offset="60%" stop-color="#fb8da9" />
+                  <stop offset="100%" stop-color="#d6416c" />
+                </radialGradient>
+                <radialGradient id="peonyGrad" cx="40%" cy="35%" r="70%">
+                  <stop offset="0%" stop-color="#fff0f5" />
+                  <stop offset="65%" stop-color="#fbc2d3" />
+                  <stop offset="100%" stop-color="#e3799b" />
+                </radialGradient>
+                <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#6fa37d" />
+                  <stop offset="100%" stop-color="#355e43" />
+                </linearGradient>
+                <linearGradient id="ribbonGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#b52b58" />
+                  <stop offset="50%" stop-color="#f47296" />
+                  <stop offset="100%" stop-color="#b52b58" />
+                </linearGradient>
+              </defs>
+
+              <!-- Back Wrapping Paper Cone -->
+              <path d="M62 145 L160 88 L258 145 L192 315 L128 315 Z" fill="url(#wrapBack)" />
+              <path d="M78 148 L160 102 L242 148 L186 310 L134 310 Z" fill="#fff7f3" opacity="0.7" />
+
+              <!-- Botanical Leaves & Eucalyptus -->
+              <g fill="url(#leafGrad)">
+                <path d="M96 140 C65 110, 58 82, 82 72 C104 86, 108 118, 96 140 Z" />
+                <path d="M224 140 C255 110, 262 82, 238 72 C216 86, 212 118, 224 140 Z" />
+                <path d="M126 115 C106 78, 110 46, 132 42 C146 65, 142 95, 126 115 Z" />
+                <path d="M194 115 C214 78, 210 46, 188 42 C174 65, 178 95, 194 115 Z" />
+                <path d="M160 105 C148 64, 154 32, 160 28 C166 32, 172 64, 160 105 Z" />
+                <path d="M84 162 C48 152, 34 128, 52 112 C74 118, 86 140, 84 162 Z" />
+                <path d="M236 162 C272 152, 286 128, 268 112 C246 118, 234 140, 236 162 Z" />
+              </g>
+
+              <!-- Baby's Breath Sprigs -->
+              <g fill="#fff9fb" opacity="0.95">
+                <circle cx="94" cy="96" r="4" /><circle cx="104" cy="88" r="3" /><circle cx="84" cy="88" r="3" />
+                <circle cx="226" cy="96" r="4" /><circle cx="216" cy="88" r="3" /><circle cx="236" cy="88" r="3" />
+                <circle cx="160" cy="56" r="4" /><circle cx="150" cy="48" r="3" /><circle cx="170" cy="48" r="3" />
+                <circle cx="114" cy="68" r="3.5" /><circle cx="206" cy="68" r="3.5" />
+              </g>
+
+              <!-- Top Peony (Left) -->
+              <g transform="translate(115, 96)">
+                <g class="flower-bloom bloom-d1">
+                  <ellipse cx="0" cy="-16" rx="14" ry="12" fill="url(#peonyGrad)" />
+                  <ellipse cx="15" cy="-6" rx="14" ry="12" transform="rotate(60 15 -6)" fill="url(#peonyGrad)" />
+                  <ellipse cx="10" cy="14" rx="14" ry="12" transform="rotate(130 10 14)" fill="url(#peonyGrad)" />
+                  <ellipse cx="-10" cy="14" rx="14" ry="12" transform="rotate(230 -10 14)" fill="url(#peonyGrad)" />
+                  <ellipse cx="-15" cy="-6" rx="14" ry="12" transform="rotate(300 -15 -6)" fill="url(#peonyGrad)" />
+                  <circle r="10" fill="#f78fb3" />
+                  <circle r="4.5" fill="#f5c97b" />
+                </g>
+              </g>
+
+              <!-- Top Peony (Right) -->
+              <g transform="translate(205, 96)">
+                <g class="flower-bloom bloom-d2">
+                  <ellipse cx="0" cy="-16" rx="14" ry="12" fill="url(#peonyGrad)" />
+                  <ellipse cx="15" cy="-6" rx="14" ry="12" transform="rotate(60 15 -6)" fill="url(#peonyGrad)" />
+                  <ellipse cx="10" cy="14" rx="14" ry="12" transform="rotate(130 10 14)" fill="url(#peonyGrad)" />
+                  <ellipse cx="-10" cy="14" rx="14" ry="12" transform="rotate(230 -10 14)" fill="url(#peonyGrad)" />
+                  <ellipse cx="-15" cy="-6" rx="14" ry="12" transform="rotate(300 -15 -6)" fill="url(#peonyGrad)" />
+                  <circle r="10" fill="#f78fb3" />
+                  <circle r="4.5" fill="#f5c97b" />
+                </g>
+              </g>
+
+              <!-- Sculpted Rose (Left) -->
+              <g transform="translate(102, 146)">
+                <g class="flower-bloom bloom-d3">
+                  <circle r="24" fill="url(#roseGrad2)" />
+                  <path d="M-16,-6 C-12,-22 14,-22 18,-6 C20,8 8,18 -4,18 C-16,18 -20,4 -16,-6 Z" fill="#f47296" />
+                  <path d="M-10,-3 C-7,-14 9,-14 11,-3 C12,6 4,11 -3,11 C-10,11 -12,3 -10,-3 Z" fill="#d94c7a" />
+                  <path d="M-5,-1 C-3,-7 5,-7 6,-1 C6,4 1,6 -2,6 C-5,6 -6,2 -5,-1 Z" fill="#ffd6e0" />
+                </g>
+              </g>
+
+              <!-- Sculpted Rose (Right) -->
+              <g transform="translate(218, 146)">
+                <g class="flower-bloom bloom-d4">
+                  <circle r="24" fill="url(#roseGrad2)" />
+                  <path d="M-16,-6 C-12,-22 14,-22 18,-6 C20,8 8,18 -4,18 C-16,18 -20,4 -16,-6 Z" fill="#f47296" />
+                  <path d="M-10,-3 C-7,-14 9,-14 11,-3 C12,6 4,11 -3,11 C-10,11 -12,3 -10,-3 Z" fill="#d94c7a" />
+                  <path d="M-5,-1 C-3,-7 5,-7 6,-1 C6,4 1,6 -2,6 C-5,6 -6,2 -5,-1 Z" fill="#ffd6e0" />
+                </g>
+              </g>
+
+              <!-- Center Hero Rose -->
+              <g transform="translate(160, 126)">
+                <g class="flower-bloom bloom-d5">
+                  <circle r="30" fill="url(#roseGrad1)" />
+                  <path d="M-21,-8 C-16,-28 18,-28 22,-8 C24,10 10,22 -5,22 C-20,22 -24,6 -21,-8 Z" fill="#f47296" />
+                  <path d="M-14,-4 C-10,-18 12,-18 15,-4 C16,7 6,15 -4,15 C-14,15 -16,4 -14,-4 Z" fill="#c93664" />
+                  <path d="M-7,-1 C-5,-9 7,-9 8,-1 C8,5 2,8 -3,8 C-7,8 -8,2 -7,-1 Z" fill="#ffb3c6" />
+                </g>
+              </g>
+
+              <!-- Lower Accent Blossoms -->
+              <g transform="translate(135, 166)">
+                <g class="flower-bloom bloom-d6">
+                  <circle r="16" fill="url(#peonyGrad)" />
+                  <circle r="8" fill="#f47296" />
+                  <circle r="3.5" fill="#f5c97b" />
+                </g>
+              </g>
+              <g transform="translate(185, 166)">
+                <g class="flower-bloom bloom-d6">
+                  <circle r="16" fill="url(#peonyGrad)" />
+                  <circle r="8" fill="#f47296" />
+                  <circle r="3.5" fill="#f5c97b" />
+                </g>
+              </g>
+
+              <!-- Front Layered Wrapping Paper & Satin Ribbon -->
+              <path d="M62 155 L160 202 L258 155 L192 315 L128 315 Z" fill="url(#wrapFront)" />
+              <path d="M62 155 L160 202 L128 315 Z" fill="#e9cfc0" opacity="0.55" />
+              <rect x="122" y="232" width="76" height="12" rx="6" fill="url(#ribbonGrad)" />
+              <!-- Ribbon Bow & Tails -->
+              <path d="M160 238 L138 286 L150 282 L160 245 Z" fill="#c93664" />
+              <path d="M160 238 L182 286 L170 282 L160 245 Z" fill="#c93664" />
+              <ellipse cx="141" cy="238" rx="18" ry="9" transform="rotate(-22 141 238)" fill="#f47296" />
+              <ellipse cx="179" cy="238" rx="18" ry="9" transform="rotate(22 179 238)" fill="#f47296" />
+              <circle cx="160" cy="238" r="7.5" fill="#a8204c" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Birthday Cake -->
+    <section id="cake-section" class="section cake-section">
+      <div class="container">
+        <div class="cake-card reveal">
+          <span class="section-tag">Make A Wish</span>
+          <h2 class="section-title">Blow Out Your Candles</h2>
+          <p class="section-subtitle" id="cake-instruction">
+            Close your eyes, make a wish, and tap the button below!
+          </p>
+
+          <div class="cake-stage" id="cake-stage" role="button" tabindex="0" aria-label="Birthday cake with lit candles">
+            <div class="cake">
+              <div class="candles" id="candles">
+                <div class="candle">
+                  <div class="flame"></div>
+                  <div class="smoke"></div>
+                </div>
+                <div class="candle">
+                  <div class="flame"></div>
+                  <div class="smoke"></div>
+                </div>
+                <div class="candle">
+                  <div class="flame"></div>
+                  <div class="smoke"></div>
+                </div>
+              </div>
+              <div class="cake-top-icing"></div>
+              <div class="cake-tier-top"></div>
+              <div class="cake-tier-bottom"></div>
+              <div class="cake-plate"></div>
+            </div>
+          </div>
+
+          <button id="blow-candles-btn" class="btn btn-primary">
+            Blow Out Candles ✨
+          </button>
+
+          <div id="secret-wish" class="secret-wish hidden">
+            <h3 id="secret-wish-title">Your Birthday Wish Came True ✨</h3>
+            <p id="secret-wish-message"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Made with ♥ just for <span id="footer-name">you</span></p>
+    </footer>
+  </main>
+
+  <!-- ========================================================
+       LIGHTBOX MODAL FOR PHOTOS & VIDEOS
+       ======================================================== -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Media viewer">
+    <button id="lightbox-close" class="lightbox-close" aria-label="Close viewer">&times;</button>
+    <button id="lightbox-prev" class="lightbox-nav lightbox-prev" aria-label="Previous item">&#10094;</button>
+    <div class="lightbox-content">
+      <div id="lightbox-media-wrap" class="lightbox-media-wrap"></div>
+      <div class="lightbox-caption-wrap">
+        <p id="lightbox-caption" class="lightbox-caption"></p>
+        <span id="lightbox-date" class="lightbox-date"></span>
+      </div>
+    </div>
+    <button id="lightbox-next" class="lightbox-nav lightbox-next" aria-label="Next item">&#10095;</button>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
